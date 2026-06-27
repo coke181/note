@@ -10,6 +10,11 @@ export const emptyForm = {
   source: "",
   tags: "",
   language: "cpp",
+  statement: "",
+  inputFormat: "",
+  outputFormat: "",
+  samples: "",
+  hint: "",
   notes: "",
   code: ""
 };
@@ -43,6 +48,11 @@ export function normalizeProblem(problem) {
     source: problem.source ?? "",
     tags: Array.isArray(problem.tags) ? problem.tags : [],
     language: problem.language ?? "cpp",
+    statement: problem.statement ?? "",
+    inputFormat: problem.inputFormat ?? "",
+    outputFormat: problem.outputFormat ?? "",
+    samples: problem.samples ?? "",
+    hint: problem.hint ?? "",
     notes: problem.notes ?? "",
     code: problem.code ?? "",
     createdAt: Number(problem.createdAt ?? Date.now()),

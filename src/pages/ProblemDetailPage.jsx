@@ -5,6 +5,25 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { useNotebook } from "../context/NotebookContext";
 import { formatTime, renderHighlightedCode } from "../lib/notebook";
 
+function MarkdownSection({ content, title }) {
+  if (!content.trim()) {
+    return null;
+  }
+
+  return (
+    <section className="problem-block">
+      <header className="problem-block-header">
+        <h3>{title}</h3>
+      </header>
+      <div className="markdown-body problem-markdown">
+        <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeHighlight]}>
+          {content}
+        </ReactMarkdown>
+      </div>
+    </section>
+  );
+}
+
 export default function ProblemDetailPage() {
   const navigate = useNavigate();
   const { problemId } = useParams();
@@ -28,16 +47,17 @@ export default function ProblemDetailPage() {
 
   return (
     <main className="detail-layout">
-      <section className="panel detail-panel">
-        <div className="detail-header">
+      <section className="panel problem-reading-panel detail-panel">
+        <header className="reading-header">
           <div>
             <p className="panel-kicker">题目详情</p>
             <h2>{problem.title}</h2>
-            <p className="problem-meta">
-              {[problem.platform, problem.source, problem.language, `更新于 ${formatTime(problem.updatedAt)}`]
-                .filter(Boolean)
-                .join(" · ")}
-            </p>
+            <div className="reading-meta-grid">
+              <span>平台：{problem.platform || "未设置"}</span>
+              <span>题号：{problem.source || "未设置"}</span>
+              <span>语言：{problem.language || "未设置"}</span>
+              <span>更新：{formatTime(problem.updatedAt)}</span>
+            </div>
           </div>
           <div className="toolbar">
             <button
@@ -68,10 +88,10 @@ export default function ProblemDetailPage() {
               删除
             </button>
           </div>
-        </div>
+        </header>
 
         <div className="tag-row">
-          <span className="difficulty-badge">{problem.difficulty || "未设置"}</span>
+          <span className="difficulty-badge">{problem.difficulty || "未设置难度"}</span>
           {problem.tags.map((tag) => (
             <Link className="tag problem-tag-link" key={tag} to={`/?tag=${encodeURIComponent(tag)}`}>
               {tag}
@@ -79,21 +99,16 @@ export default function ProblemDetailPage() {
           ))}
         </div>
 
-        <div className="detail-sections">
-          <section className="card-section">
-            <h3>题解</h3>
-            <div className="markdown-body detail-markdown">
-              {problem.notes.trim() ? (
-                <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeHighlight]}>
-                  {problem.notes}
-                </ReactMarkdown>
-              ) : (
-                <p className="placeholder-text">暂无题解</p>
-              )}
-            </div>
-          </section>
-          <section className="card-section">
-            <div className="code-header">
+        <div className="reading-sections">
+          <MarkdownSection title="题目描述" content={problem.statement || ""} />
+          <MarkdownSection title="输入格式" content={problem.inputFormat || ""} />
+          <MarkdownSection title="输出格式" content={problem.outputFormat || ""} />
+          <MarkdownSection title="样例 / 说明" content={problem.samples || ""} />
+          <MarkdownSection title="提示" content={problem.hint || ""} />
+          <MarkdownSection title="题解" content={problem.notes || ""} />
+
+          <section className="problem-block">
+            <header className="problem-block-header with-action">
               <h3>代码</h3>
               <button
                 type="button"
@@ -102,8 +117,8 @@ export default function ProblemDetailPage() {
               >
                 复制代码
               </button>
-            </div>
-            <pre className="code-block detail-code">
+            </header>
+            <pre className="code-block reading-code">
               <code dangerouslySetInnerHTML={renderHighlightedCode(problem.code, problem.language)} />
             </pre>
           </section>
