@@ -168,10 +168,15 @@ a {
 }
 
 .content-column,
+.editor-layout,
 .detail-layout,
 .insights-layout {
   display: grid;
   gap: 18px;
+}
+
+.editor-layout {
+  margin-top: 18px;
 }
 
 .problem-sidebar {
@@ -428,11 +433,42 @@ textarea {
 
 .problem-reading-panel {
   padding: 22px;
+  scroll-behavior: smooth;
 }
 
 .reading-header {
   padding-bottom: 14px;
   border-bottom: 1px solid rgba(31, 54, 88, 0.1);
+}
+
+.reading-anchor-bar {
+  position: sticky;
+  top: 10px;
+  z-index: 3;
+  margin: 16px 0 14px;
+  padding: 12px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  border-radius: 14px;
+  background: rgba(248, 251, 255, 0.92);
+  border: 1px solid rgba(31, 54, 88, 0.08);
+  backdrop-filter: blur(10px);
+}
+
+.anchor-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 999px;
+  text-decoration: none;
+  background: var(--primary-soft);
+  color: var(--primary-deep);
+  font-size: 0.9rem;
+}
+
+.anchor-pill:hover {
+  background: rgba(47, 111, 237, 0.18);
 }
 
 .reading-meta-grid {
@@ -448,6 +484,10 @@ textarea {
 
 .problem-block-header h3 {
   font-size: 1.08rem;
+}
+
+.problem-block {
+  scroll-margin-top: 86px;
 }
 
 .problem-block-header.with-action {
@@ -587,6 +627,10 @@ textarea {
   margin-top: 18px;
   text-align: center;
   color: var(--muted);
+}
+
+.standalone-editor-panel {
+  border-top: 4px solid var(--primary);
 }
 
 @media (max-width: 1180px) {

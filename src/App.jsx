@@ -7,6 +7,7 @@ import { exportProblems } from "./lib/notebook";
 const HomePage = lazy(() => import("./pages/HomePage"));
 const ProblemDetailPage = lazy(() => import("./pages/ProblemDetailPage"));
 const InsightsPage = lazy(() => import("./pages/InsightsPage"));
+const EditorPage = lazy(() => import("./pages/EditorPage"));
 
 function AppContent() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -56,6 +57,8 @@ function AppContent() {
       <Suspense fallback={<section className="panel page-loading">页面加载中...</section>}>
         <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/editor" element={<EditorPage />} />
+          <Route path="/editor/:problemId" element={<EditorPage />} />
           <Route path="/insights" element={<InsightsPage />} />
           <Route path="/problems/:problemId" element={<ProblemDetailPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
