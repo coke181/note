@@ -1,7 +1,7 @@
 import { createContext, useContext, useDeferredValue, useEffect, useMemo, useState } from "react";
 import { onAuthStateChanged, signInWithPopup, signOut } from "firebase/auth";
 import { collection, deleteDoc, doc, onSnapshot, setDoc } from "firebase/firestore";
-import { auth, db, isFirebaseConfigured, provider } from "../firebase";
+import { auth, db, isFirebaseConfigured, missingFirebaseKeys, provider } from "../firebase";
 import {
   emptyForm,
   normalizeProblem,
@@ -252,6 +252,7 @@ export function NotebookProvider({ children }) {
         handleSignOut,
         importProblemsFromFile,
         isFirebaseConfigured,
+        missingFirebaseKeys,
         persistProblem,
         problems,
         populateForm,

@@ -89,6 +89,11 @@ a {
   font-size: 0.98rem;
 }
 
+.auth-copy.compact {
+  margin: 8px 0 0;
+  font-size: 0.9rem;
+}
+
 .hero-stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -138,6 +143,29 @@ a {
   gap: 10px;
   margin-top: 14px;
   flex-wrap: wrap;
+}
+
+.firebase-help-box {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(47, 111, 237, 0.06);
+  border: 1px solid rgba(47, 111, 237, 0.14);
+}
+
+.firebase-key-list {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.firebase-key-list code {
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--primary-deep);
+  border: 1px solid rgba(47, 111, 237, 0.12);
 }
 
 .nav-pill,

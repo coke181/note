@@ -18,11 +18,19 @@ npm run dev
 
 ## Firebase 配置
 
-1. 在 Firebase 创建 Web 应用。
-2. 复制 `.env.example` 为 `.env`，填入 Firebase Web 配置。
-3. 在 Firebase 控制台启用：
+1. 在 [Firebase 控制台](https://console.firebase.google.com/) 创建项目。
+2. 在项目里添加一个 Web App，拿到 Firebase Web 配置。
+3. 复制 `.env.example` 为 `.env`，填入这些值：
+   - `VITE_FIREBASE_API_KEY`
+   - `VITE_FIREBASE_AUTH_DOMAIN`
+   - `VITE_FIREBASE_PROJECT_ID`
+   - `VITE_FIREBASE_STORAGE_BUCKET`
+   - `VITE_FIREBASE_MESSAGING_SENDER_ID`
+   - `VITE_FIREBASE_APP_ID`
+4. 在 Firebase 控制台启用：
    - Authentication -> Google
    - Firestore Database
+5. 把 Firestore Rules 替换为项目根目录的 [firestore.rules](./firestore.rules) 内容。
 
 建议 Firestore 规则至少限制为已登录用户只能访问自己的数据：
 
@@ -44,6 +52,7 @@ service cloud.firestore {
 ```bash
 npm install -g firebase-tools
 firebase login
+copy .firebaserc.example .firebaserc
 firebase init hosting
 npm run build
 firebase deploy
@@ -73,3 +82,9 @@ https://你的用户名.github.io/你的仓库名/
 ```
 
 当前已经改成 `HashRouter`，所以题目详情地址会是 `/#/problems/xxx`，这对 GitHub Pages 更稳定，不需要额外处理 404 回退。
+
+## 当前状态判断
+
+- 页面显示 “云端已连接”：说明 Firebase 配置完整且已登录。
+- 页面显示 “未登录，当前显示本地数据”：说明 Firebase 配置完整，但还没点登录。
+- 页面显示 “本地模式” 且列出缺少的 `VITE_FIREBASE_*`：说明 `.env` 或 GitHub Actions secrets 还没补齐。

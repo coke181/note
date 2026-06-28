@@ -4,6 +4,7 @@ export default function AppShell({
   children,
   filteredCount,
   isFirebaseReady,
+  missingFirebaseKeys,
   onExport,
   onImport,
   onSignIn,
@@ -47,8 +48,22 @@ export default function AppShell({
               ? user
                 ? `当前登录：${user.displayName || user.email}`
                 : "已检测到 Firebase 配置，登录后即可跨设备同步。"
-              : "尚未配置 Firebase，当前以本地模式运行。填写 .env 后即可启用云端同步。"}
+              : "尚未配置 Firebase，当前以本地模式运行。补齐 Firebase Web 配置后即可启用云端同步。"}
           </p>
+          {!isFirebaseReady ? (
+            <div className="firebase-help-box">
+              <strong>缺少配置项</strong>
+              <div className="firebase-key-list">
+                {missingFirebaseKeys.map((key) => (
+                  <code key={key}>{key}</code>
+                ))}
+              </div>
+              <p className="auth-copy compact">
+                本地开发：复制 <code>.env.example</code> 为 <code>.env</code> 并填入这些值。GitHub
+                Pages：把同名值加到仓库 <code>Settings -&gt; Secrets and variables -&gt; Actions</code>。
+              </p>
+            </div>
+          ) : null}
           <nav className="nav-tabs">
             <NavLink
               to="/"

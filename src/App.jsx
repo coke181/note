@@ -17,6 +17,7 @@ function AppContent() {
     handleSignOut,
     importProblemsFromFile,
     isFirebaseConfigured,
+    missingFirebaseKeys,
     problems,
     setTagFilter,
     syncStatus,
@@ -46,6 +47,7 @@ function AppContent() {
     <AppShell
       filteredCount={filteredProblems.length}
       isFirebaseReady={isFirebaseConfigured}
+      missingFirebaseKeys={missingFirebaseKeys}
       onExport={() => exportProblems(problems)}
       onImport={handleImport}
       onSignIn={handleSignIn}
